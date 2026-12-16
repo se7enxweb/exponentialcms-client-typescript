@@ -1,6 +1,6 @@
 {
   "name": "@exponentialcms/client-typescript",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "The typed TypeScript client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1): every operation, value type and the schema hash it was generated from.",
   "keywords": [
     "exponential",
@@ -68,6 +68,9 @@
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "dependencies": {
+    "@scarf/scarf": "^1.4.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -53,13 +53,30 @@ Network errors are those of `fetch`.
 
 ## Runtime compatibility
 
-Node.js 20 or later, Deno, Bun, browsers and edge runtimes: the client uses `fetch` and nothing else. ESM and CommonJS
+Node.js 20 or later, Deno, Bun, browsers and edge runtimes: at run time the client uses `fetch` and nothing else. ESM and CommonJS
 builds with type declarations.
 
 ## Security
 
 Personal API keys are for servers and build steps, never for code that runs in a browser; a browser reads anonymously
 (the public contract) or with a public read key. Keys are sent only in the `Authorization` header, never in the address.
+
+## Telemetry
+
+The package depends on [`@scarf/scarf`](https://www.npmjs.com/package/@scarf/scarf), which counts installs for the
+project's download statistics. It runs once, at install time, and only when this package is installed as a dependency
+of another package or globally; the client itself sends nothing at run time. scarf-js sends the operating system, the
+name and version of the package that depends on it (this one), and SHA-256 hashes of the names and versions of the
+packages above it and of your root package. Scarf looks up company information from the IP address and does not store
+the address. Nothing about your code, your site or your API keys is sent. `SCARF_VERBOSE=true` prints the exact
+payload. Details: [scarf-js](https://github.com/scarf-sh/scarf-js#readme).
+
+Opt out by any one of:
+
+- the environment variable `SCARF_ANALYTICS=false` or `DO_NOT_TRACK=1` (for example in CI),
+- `"scarfSettings": { "enabled": false }` in the `package.json` of your project,
+- npm's `--ignore-scripts`; with npm 12 the install script runs only when you allow it
+  (`--allow-scripts=@scarf/scarf`), so nothing is counted unless you do.
 
 ## Your own classes
 

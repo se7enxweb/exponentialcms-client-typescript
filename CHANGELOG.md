@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.3
+
+- Added: The dependency `@scarf/scarf`, which counts installs as another package's dependency or global installs for
+  the project's download statistics. The client sends nothing at run time. The README's new Telemetry section says
+  what is sent and how to opt out (`SCARF_ANALYTICS=false`, `DO_NOT_TRACK=1`, `scarfSettings.enabled = false`).
+
 ## 0.0.2
 
 - Added: The README sections the release requires (install, API reference, configuration, errors, runtime
