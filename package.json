@@ -1,6 +1,6 @@
 {
   "name": "@exponentialcms/client-typescript",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "The typed TypeScript client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1): every operation, value type and the schema hash it was generated from.",
   "keywords": [
     "exponential",
@@ -41,6 +41,7 @@
     "dist",
     "src",
     "schema",
+    "docs",
     "README.md",
     "CHANGELOG.md",
     "LICENSING.md",
@@ -61,7 +62,8 @@
     "contract:validate": "node scripts/validate-openapi.mjs schema/exponential-core.openapi.json",
     "contract": "exponential-codegen --openapi schema/exponential-core.openapi.json --out src/exponential.generated.ts",
     "generate:check": "exponential-codegen --openapi schema/exponential-core.openapi.json --out src/exponential.generated.ts --check",
-    "contract:sync": "node scripts/sync-contract.mjs"
+    "contract:sync": "node scripts/sync-contract.mjs",
+    "docs:api": "node scripts/api-docs.mjs --generated"
   },
   "publishConfig": {
     "access": "public",

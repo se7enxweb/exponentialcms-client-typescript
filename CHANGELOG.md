@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.2
+
+- Added: The README sections the release requires (install, API reference, configuration, errors, runtime
+  compatibility, security, related packages, license) and docs/api-reference.md, generated from the source.
+- Updated: The first version on npm. The tag v0.0.1 was refused by the release gates for the missing README sections
+  and API reference before anything was published; it holds the same client and stays as it is.
+
 ## 0.0.1
 
 - Added: The typed client of the content REST API `/api/content/v1`, generated from the kernel's core contract
