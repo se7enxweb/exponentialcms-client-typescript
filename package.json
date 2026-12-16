@@ -1,0 +1,79 @@
+{
+  "name": "@exponentialcms/client-typescript",
+  "version": "0.0.1",
+  "description": "The typed TypeScript client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1): every operation, value type and the schema hash it was generated from.",
+  "keywords": [
+    "exponential",
+    "exponential-cms",
+    "openapi",
+    "headless",
+    "cms",
+    "client",
+    "typescript"
+  ],
+  "homepage": "https://github.com/se7enxweb/exponentialcms-client-typescript#readme",
+  "bugs": "https://github.com/se7enxweb/exponentialcms-client-typescript/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/se7enxweb/exponentialcms-client-typescript.git"
+  },
+  "license": "MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later",
+  "author": "Exponential Foundation and 7x <info@se7enx.com>",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./openapi.json": "./schema/exponential-core.openapi.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "schema",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSING.md",
+    "LICENSE-*"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/cjs-package.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "pretest": "node scripts/clean.mjs build-test && tsc -p tsconfig.test.json",
+    "test": "node scripts/run-tests.mjs build-test/test",
+    "prepare": "npm run build",
+    "prepack": "npm run build",
+    "contract:validate": "node scripts/validate-openapi.mjs schema/exponential-core.openapi.json",
+    "contract": "exponential-codegen --openapi schema/exponential-core.openapi.json --out src/exponential.generated.ts",
+    "generate:check": "exponential-codegen --openapi schema/exponential-core.openapi.json --out src/exponential.generated.ts --check",
+    "contract:sync": "node scripts/sync-contract.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@exponentialcms/codegen": "^1.0.3",
+    "@seriousme/openapi-schema-validator": "2.12.0",
+    "@types/node": "20.19.43",
+    "eslint": "10.16.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

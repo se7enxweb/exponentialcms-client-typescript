@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: se7enxweb/exponentialcms-ci/.github/workflows/package-ci.yml@main
+
+  # The contract in schema/ is valid OpenAPI 3.1, the generated client is what it generates, and the client
+  # type-checks in strict mode.
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run contract:validate
+      - run: npm run generate:check
+      - run: npm run typecheck
