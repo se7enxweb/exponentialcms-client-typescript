@@ -28,6 +28,14 @@ for (const item of page.items) console.log(item.name);
 Every answer carries the server's schema hash (`X-Exponential-Schema`); the client compares it with `SCHEMA_HASH`, the
 hash it was generated from. Errors are `ExponentialApiError` with the RFC 9457 problem of the answer.
 
+## A live installation
+
+```bash
+npm run build && node examples/live-demo.mjs https://www.example.com
+```
+
+reads the API version, the hashes and the first items below the root of the site, anonymously.
+
 ## Your own classes
 
 This package covers the kernel's core contract: the operations and the value types every installation has. The
