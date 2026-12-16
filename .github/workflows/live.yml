@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   demo:
-    if: vars.EXPONENTIAL_URL != 
+    if: ${{ vars.EXPONENTIAL_URL != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
