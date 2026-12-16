@@ -74,10 +74,22 @@ npx exponential-codegen --openapi https://www.example.com/api/openapi.json --out
 
 - [`@exponentialcms/codegen`](https://github.com/se7enxweb/exponentialcms-codegen): the generator, for a site's own contract
 - [`@exponentialcms/datatypes`](https://github.com/se7enxweb/exponentialcms-datatypes): the field value types
-- The same contract for other languages: [PHP](https://github.com/se7enxweb/exponentialcms-client-php),
-  [Python](https://github.com/se7enxweb/exponentialcms-client-python), [Dart](https://github.com/se7enxweb/exponentialcms-client-dart),
-  [Swift](https://github.com/se7enxweb/exponentialcms-client-swift), [C++/Qt](https://github.com/se7enxweb/exponentialcms-client-qt),
-  [Vala/GObject](https://github.com/se7enxweb/exponentialcms-client-vala)
+
+## Other clients
+
+The same contract, generated for other platforms. The contract itself is described in the
+[headless guides](https://github.com/se7enxweb/exponential/tree/main/doc/eng-us/headless) and on
+[eZpedia](https://ezpedia.exponential.earth/en/exp/headless).
+
+- Dart and Flutter: [exponentialcms_client](https://pub.dev/packages/exponentialcms_client) on pub.dev
+- PHP: [se7enxweb/exponentialcms-client-php](https://packagist.org/packages/se7enxweb/exponentialcms-client-php) on Packagist
+- Python: [exponentialcms-client](https://pypi.org/project/exponentialcms-client/) on PyPI
+- Swift and Objective-C: [exponentialcms-client-swift](https://swiftpackageindex.com/se7enxweb/exponentialcms-client-swift) for Swift Package Manager
+- C++/Qt (KDE): [exponentialcms-client-qt](https://github.com/se7enxweb/exponentialcms-client-qt)
+- Vala/GObject (GNOME): [exponentialcms-client-vala](https://github.com/se7enxweb/exponentialcms-client-vala)
+- Haiku: [exponentialcms-client-haiku](https://github.com/se7enxweb/exponentialcms-client-haiku), native C++ on the Network Kit
+- Amiga: [exponentialcms-client-amiga](https://github.com/se7enxweb/exponentialcms-client-amiga), AmigaOS 3.x, 4.x and MorphOS
+- A Flutter reader app built on the Dart client: [exponentialcms-example-flutter](https://github.com/se7enxweb/exponentialcms-example-flutter)
 
 ## Versions
 
