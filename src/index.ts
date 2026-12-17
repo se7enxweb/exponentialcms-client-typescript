@@ -3,7 +3,7 @@
 
 /**
  * The typed client of the Exponential CMS content REST API (`/api/content/v1`), generated from the kernel's headless
- * contract (`share/api/exponential-core.openapi.json`, served by every installation at `/api/openapi.json`).
+ * contract (`share/api/exponential-extended.openapi.json`, every kernel feature set).
  *
  * The module `exponential.generated.ts` is written by `@exponentialcms/codegen` and never edited by hand; CI fails
  * when it differs from what the contract in `schema/` generates.

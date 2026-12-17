@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createContentApi, ExponentialApiError, SCHEMA_HASH, API_VERSION, CONTRACT_SOURCE } from '../src/index.js';
 
-const contract = JSON.parse(readFileSync(new URL('../../schema/exponential-core.openapi.json', import.meta.url), 'utf8')) as {
+const contract = JSON.parse(readFileSync(new URL('../../schema/exponential-extended.openapi.json', import.meta.url), 'utf8')) as {
   info: { version: string; 'x-exponential-schema-hash': string };
 };
 
