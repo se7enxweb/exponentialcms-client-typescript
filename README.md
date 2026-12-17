@@ -1,8 +1,10 @@
 # @exponentialcms/client-typescript
 
 The typed TypeScript client of the [Exponential](https://github.com/se7enxweb/exponential) content REST API
-(`/api/content/v1`), generated from the kernel's headless contract: the OpenAPI 3.1 document every installation serves
-at `/api/openapi.json` and the kernel keeps as `share/api/exponential-core.openapi.json`.
+(`/api/content/v1`), generated from the kernel's extended headless contract: the OpenAPI 3.1 document of every kernel feature set, which
+the kernel keeps as `share/api/exponential-extended.openapi.json`. The core document
+(`share/api/exponential-core.openapi.json`, the read API with the editorial, media and access feature sets) can be
+taken instead with `CONTRACT=core npm run contract:sync`.
 
 Nothing here is written by hand: `src/exponential.generated.ts` comes from
 [`@exponentialcms/codegen`](https://github.com/se7enxweb/exponentialcms-codegen), and CI fails when it differs from what
