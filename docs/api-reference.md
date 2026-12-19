@@ -19,7 +19,7 @@ Version 0.0.4. 330 exports. Every example below is type-checked in CI.
 The kernel contract this client was generated from.
 
 ```ts declaration
-const CONTRACT_SOURCE: { readonly repository: "se7enxweb/exponential"; readonly commit: "bdbfacea93abecbb11bd6603effc12302d848a04"; readonly path: "share/api/exponential-extended.openapi.json"; readonly schemaHash: "50720e4973cc"; };
+const CONTRACT_SOURCE: { readonly repository: "se7enxweb/exponential"; readonly commit: "ebada8a6a5aebc3b9401b0515e608c6b024099cd"; readonly path: "share/api/exponential-extended.openapi.json"; readonly schemaHash: "31fe00d0c923"; };
 ```
 
 ## `src/exponential.generated.ts`
@@ -56,7 +56,7 @@ function createContentApi(options: ContentApiOptions = {});
 The schema hash of the OpenAPI document the module was generated from.
 
 ```ts declaration
-const SCHEMA_HASH: "50720e4973cc";
+const SCHEMA_HASH: "31fe00d0c923";
 ```
 
 ### API_VERSION
@@ -66,12 +66,14 @@ const SCHEMA_HASH: "50720e4973cc";
 The version of the API (info.version of the document).
 
 ```ts declaration
-const API_VERSION: "1.0.0+50720e4973cc";
+const API_VERSION: "1.0.0+31fe00d0c923";
 ```
 
 ### AccessCapabilities
 
 *interface*, from `src/exponential.generated.ts`
+
+The answer of access.capabilities: one item per node asked for, in the order asked, each node once.
 
 ```ts declaration
 interface AccessCapabilities {
@@ -82,12 +84,14 @@ interface AccessCapabilities {
 
 | Member | Type | Default | Description |
 |---|---|---|---|
-| `signedIn` | `boolean` |  |  |
-| `nodes` | `AccessNode[]` |  |  |
+| `signedIn` | `boolean` |  | The request runs as a signed-in user (false: the anonymous user). |
+| `nodes` | `AccessNode[]` |  | One per distinct node id asked for, in the order of nodeIds. |
 
 ### AccessChecks
 
 *interface*, from `src/exponential.generated.ts`
+
+The answer of access.check: one item per module/function pair asked for, in the order asked, each pair once.
 
 ```ts declaration
 interface AccessChecks {
@@ -97,11 +101,13 @@ interface AccessChecks {
 
 | Member | Type | Default | Description |
 |---|---|---|---|
-| `items` | `AccessResult[]` |  |  |
+| `items` | `AccessResult[]` |  | One per distinct pair of functions, in its order. |
 
 ### AccessNode
 
 *interface*, from `src/exponential.generated.ts`
+
+What the requester may do with one node. A node the requester may not read, or that does not exist, answers read: false and every other member false or empty, so the two cannot be told apart.
 
 ```ts declaration
 interface AccessNode {
@@ -123,23 +129,25 @@ interface AccessNode {
 
 | Member | Type | Default | Description |
 |---|---|---|---|
-| `nodeId` | `number` |  |  |
-| `read` | `boolean` |  |  |
-| `edit` | `boolean` |  |  |
-| `remove` | `boolean` |  |  |
-| `hide` | `boolean` |  |  |
-| `move` | `boolean` |  | Move it away (where to is checked per target). |
-| `addLocation` | `boolean` |  |  |
-| `removeLocation` | `boolean` |  |  |
-| `create` | `boolean` |  | Create something below it. |
-| `createClasses` | `string[]` |  | The classes the requester may create below it (identifiers). |
-| `editLanguages` | `string[]` |  | The languages of the content the requester may edit (locales). |
-| `createLanguages` | `string[]` |  | The languages the requester may add a translation in. |
-| `diff` | `boolean` |  | Compare its versions. |
+| `nodeId` | `number` |  | The node asked for. |
+| `read` | `boolean` |  | Read it (content/read with its limitations). |
+| `edit` | `boolean` |  | Edit its content (content/edit). |
+| `remove` | `boolean` |  | Remove it (content/remove). |
+| `hide` | `boolean` |  | Hide and reveal it (content/hide). |
+| `move` | `boolean` |  | Move it away (content/move; where to is checked per target). |
+| `addLocation` | `boolean` |  | Place its content at one more location. |
+| `removeLocation` | `boolean` |  | Remove this location of its content. |
+| `create` | `boolean` |  | Create something below it: true exactly when createClasses is not empty. |
+| `createClasses` | `string[]` |  | The identifiers of the classes the requester may create below it (content/create with its class and parent class limitations); empty when none. |
+| `editLanguages` | `string[]` |  | The locales of the translations of its content the requester may edit (eng-GB ...). |
+| `createLanguages` | `string[]` |  | The locales the requester may add a translation of its content in. |
+| `diff` | `boolean` |  | Compare the versions of its content (content/diff). |
 
 ### AccessResult
 
 *interface*, from `src/exponential.generated.ts`
+
+Whether the requester holds one module function.
 
 ```ts declaration
 interface AccessResult {
@@ -151,9 +159,9 @@ interface AccessResult {
 
 | Member | Type | Default | Description |
 |---|---|---|---|
-| `module` | `string` |  |  |
-| `function` | `string` |  |  |
-| `access` | `"yes" \| "limited" \| "no"` |  | limited: by sections, subtrees, classes or the like, which are not answered. |
+| `module` | `string` |  | The module asked for (content). |
+| `function` | `string` |  | The function asked for (create). |
+| `access` | `"yes" \| "limited" \| "no"` |  | yes: without limitations; limited: by sections, subtrees, classes or the like, which are not answered; no: not at all, also for a module or function that does not exist. |
 
 ### AccountApiKey
 
@@ -5179,6 +5187,7 @@ interface OperationProblem {
         field: string;
         message: string;
     })[];
+    currentVersion?: number;
 }
 ```
 
@@ -5191,6 +5200,7 @@ interface OperationProblem {
 | `code` | `"alert_limit" \| "alias_taken" \| "already_submitted" \| "bad_request" \| "basket_empty" \| "basket_gone" \| "basket_token_invalid" \| "basket_token_required" \| "checkout_running" \| "closed" \| "conflict" \| "contract_violation" \| "disabled" \| "duplicate_title" \| "empty" \| "empty_title" \| "exists" \| "forbidden" \| "form_token" \| "group_not_found" \| "ini_endpoint" \| "insufficient_scope" \| "internal" \| "invalid" \| "invalid_language" \| "invalid_placeholder" \| "last_language" \| "locked" \| "main_group" \| "main_language" \| "no_checkout" \| "no_handler" \| "no_messages" \| "not_a_channel" \| "not_a_draft" \| "not_acceptable" \| "not_api_submittable" \| "not_cancelled" \| "not_found" \| "not_stored" \| "not_written" \| "original_location_gone" \| "parent_not_found" \| "rate_limited" \| "recipient_only" \| "refused" \| "required_channel" \| "secret_not_stored" \| "sign_in_required" \| "too_deep" \| "too_long" \| "too_many_groups" \| "unauthorized" \| "unavailable" \| "unknown_field" \| "unknown_type" \| "use_content_job" \| "wildcard_exists"` |  |  |
 | `requestId?` | `string \| null` |  |  |
 | `errors?` | `(string \| { field: string; message: string; })[]` |  | With code invalid (and some others): what failed, as sentences or as field and message. |
+| `currentVersion?` | `number` |  | With code conflict of a publish with expectedVersion: the version published now. |
 
 ### OperationsDetail
 

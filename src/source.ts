@@ -5,7 +5,7 @@
 /** The kernel contract this client was generated from. */
 export const CONTRACT_SOURCE = {
   repository: 'se7enxweb/exponential',
-  commit: 'bdbfacea93abecbb11bd6603effc12302d848a04',
+  commit: 'ebada8a6a5aebc3b9401b0515e608c6b024099cd',
   path: 'share/api/exponential-extended.openapi.json',
-  schemaHash: '50720e4973cc',
+  schemaHash: '31fe00d0c923',
 } as const;
