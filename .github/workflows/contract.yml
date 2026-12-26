@@ -29,6 +29,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run contract:sync -- "${{ github.event.inputs.ref || 'main' }}"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run contract:validate
       - run: npm run contract
       - run: npm test
