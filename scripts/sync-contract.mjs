@@ -7,6 +7,8 @@
 // defaults to the package's "config.contract" (extended for this client) when run through npm, else to core.
 // Then `npm run contract` regenerates the client. The Contract workflow runs both and opens a pull request.
 import { writeFileSync } from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { URL } from 'node:url';
 
 const contract = process.env.CONTRACT || process.env.npm_package_config_contract || 'core';
 if (!['core', 'extended'].includes(contract)) { console.error(`FAIL CONTRACT=${contract}: use core or extended`); process.exit(1); }
@@ -36,12 +38,12 @@ async function fetchRetry(url, options = {}, tries = 5) {
       last = `HTTP ${response.status}`;
       if (response.status !== 429 && response.status < 500) break;
     } catch (error) {
-      last = `network error: ${error.cause?.code || error.message}`;
+      last = `network error: ${error.cause?.code || error.cause?.message || error.message}`;
     }
     if (attempt < tries) {
       const wait = 2 ** attempt;
       console.error(`retry ${attempt}/${tries - 1} in ${wait} s: ${url} (${last})`);
-      await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+      await sleep(wait * 1000);
     }
   }
   console.error(`FAIL ${url}: ${last}`);
